@@ -1,0 +1,25 @@
+name = "gasket"
+defaultTargets = ["Gasket"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.0"
+
+# the Jordan curve theorem and the theorem of Schoenflies (Apache 2.0)
+[[require]]
+name = "schoenflies-lean"
+git = "https://github.com/alonamaloh/schoenflies-lean.git"
+rev = "05a43d29cde026618777db3d4e4316204ccca237"
+
+# Sullivan's theorem on wandering domains (Apache 2.0)
+[[require]]
+name = "NoWanderingDomains"
+git = "https://github.com/will1491/no-wandering-domains.git"
+rev = "0a6497b0cc9ed39a6a705bf013449635894b56d0"
+
+[[lean_lib]]
+name = "Gasket"

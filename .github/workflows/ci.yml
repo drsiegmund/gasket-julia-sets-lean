@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # installs Lean as given in lean-toolchain, downloads the dependencies and the compiled Mathlib
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          use-github-cache: false
+      # adapts the dependencies to the version of Mathlib used here
+      - name: Patches
+        run: scripts/patch-dependencies.sh
+      - name: Build
+        run: lake build
+      # fails if a declaration uses an axiom other than propext, Classical.choice, Quot.sound (hence also for `sorry`)
+      - name: Axiom check
+        run: |
+          set -o pipefail
+          lake env lean Audit.lean | tee audit-ci.log
+      # checks all proofs of the project again with the kernel; needs much memory, so only when started by hand
+      - name: Kernel replay
+        if: github.event_name == 'workflow_dispatch'
+        run: lake env leanchecker Gasket

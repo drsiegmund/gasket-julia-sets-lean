@@ -1,7 +1,7 @@
 # Lean project for "Rational maps with generalized Sierpiński gasket Julia sets: the general case"
 
 Lean 4 code for the article "Rational maps with generalized Sierpiński gasket Julia sets: the general case" by Stefan Siegmund.
-arXiv identifier: *to be added*. The numbers of theorems and formulas are those of the arXiv version.
+arXiv identifier: [arXiv:2612.48101](https://arxiv.org/abs/2612.48101). The numbers of theorems and formulas are those of the arXiv version.
 
 * Lean 4.33.0 (`lean-toolchain`), Mathlib tag `v4.33.0`, commit `db584cd6d46c92f209a44c0f1c829460d327499d`.
 * `ARTICLE-INDEX.md`: which statement of the article corresponds to which Lean theorem, and what is assumed.
